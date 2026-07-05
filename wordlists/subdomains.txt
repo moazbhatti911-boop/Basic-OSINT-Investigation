@@ -1,0 +1,26 @@
+from config import WORDLIST
+
+
+def brute_subdomains(domain):
+
+    found = []
+
+    with open(WORDLIST) as f:
+
+        for sub in f:
+
+            sub = sub.strip()
+
+            target = f"{sub}.{domain}"
+
+            try:
+
+                dns.resolver.resolve(target, "A")
+
+                found.append(target)
+
+            except:
+
+                pass
+
+    return found
